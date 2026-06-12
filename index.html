@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TU Delft PhD Interview · Prof. Stefan Witte · Ultrafast Photoacoustic Imaging</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f5;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+            padding: 1.5rem;
+        }
+
+        /* main container */
+        .interview-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* header */
+        .header {
+            background: #0a2b3e;
+            background-image: linear-gradient(135deg, #0a2b3e 0%, #0f3b4f 100%);
+            color: white;
+            padding: 1.8rem 2rem;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .header h1 span {
+            font-weight: 400;
+            opacity: 0.85;
+        }
+        .header .sub {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            opacity: 0.85;
+            border-left: 3px solid #4f9da6;
+            padding-left: 1rem;
+        }
+        .badge {
+            display: inline-block;
+            background: #2c6e7e;
+            border-radius: 40px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 0.75rem;
+        }
+
+        /* two-column layout */
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        /* left panel: questions list */
+        .questions-panel {
+            flex: 1.2;
+            background: #fefefe;
+            border-right: 1px solid #e2e8f0;
+            padding: 1.8rem 1.5rem;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+        /* right panel: answer viewer */
+        .answer-panel {
+            flex: 2.2;
+            background: #ffffff;
+            padding: 1.8rem 2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        /* category style */
+        .category-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            color: #4b6f7c;
+            margin: 1.2rem 0 0.8rem 0;
+            border-bottom: 1px solid #e2edf2;
+            padding-bottom: 0.4rem;
+        }
+        .category-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* question buttons */
+        .question-item {
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 0.8rem 1rem;
+            margin: 0.2rem 0;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e2f3c;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            border: 1px solid transparent;
+        }
+        .question-item:hover {
+            background: #eef2ff;
+            border-color: #cbdff2;
+            transform: translateX(3px);
+        }
+        .question-item.active {
+            background: #e0f2fe;
+            border-left: 5px solid #0f6b7a;
+            font-weight: 600;
+            color: #0b4b5a;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .q-num {
+            font-weight: 700;
+            color: #1f6d7c;
+            margin-right: 0.5rem;
+        }
+
+        /* answer styling */
+        .answer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e9f0f3;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        .current-q-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f3b4f;
+            background: #f0f9fc;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            line-height: 1.4;
+        }
+        .btn-back {
+            background: white;
+            border: 1px solid #b9d0db;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1f6d7c;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .btn-back:hover {
+            background: #e6f4f8;
+            border-color: #6d9eac;
+            transform: scale(0.98);
+        }
+        .answer-content {
+            font-size: 0.98rem;
+            color: #1e2f3c;
+            line-height: 1.6;
+        }
+        .answer-content p {
+            margin-bottom: 1rem;
+        }
+        .answer-content blockquote {
+            border-left: 4px solid #60a5ba;
+            background: #f8fafc;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+            font-style: normal;
+            color: #1a4b5c;
+        }
+        .key-phrase {
+            background: #eef2ff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            margin-top: 1.2rem;
+            font-weight: 500;
+            border-left: 6px solid #1f6d7c;
+            font-size: 0.92rem;
+        }
+        hr {
+            margin: 1.2rem 0;
+            border: none;
+            border-top: 1px solid #dce7ed;
+        }
+        .placeholder-message {
+            text-align: center;
+            color: #7b8b9c;
+            margin-top: 4rem;
+            font-size: 1rem;
+        }
+        footer {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 0.8rem 2rem;
+            font-size: 0.75rem;
+            color: #5a6e7c;
+            text-align: center;
+        }
+        @media (max-width: 780px) {
+            body { padding: 0.8rem; }
+            .dashboard { flex-direction: column; }
+            .questions-panel, .answer-panel {
+                max-height: 50vh;
+                border-right: none;
+            }
+            .questions-panel { border-bottom: 1px solid #e2e8f0; }
+        }
+        .scroll-to-questions {
+            cursor: pointer;
+        }
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+<div class="interview-container">
+    <div class="header">
+        <h1>🎤 TU Delft PhD Interview <span>· Prof. Stefan Witte</span></h1>
+        <div class="sub">Ultrafast Photoacoustic Imaging · Buried nanostructure metrology · ASOPS & FDTD</div>
+        <div class="badge">⚡ Shahariar Ryehan · Preparation cockpit</div>
+    </div>
+
+    <div class="dashboard">
+        <!-- LEFT: All questions by category -->
+        <div class="questions-panel" id="questionsPanel">
+            <!-- Categories will be injected via JS but we can build static dynamic structure -->
+            <div id="questionsListContainer"></div>
+            <div style="margin-top: 1rem; font-size: 0.7rem; color: #8ca3b2; text-align: center; border-top: 1px solid #e2edf2; padding-top: 0.8rem;">
+                ✅ Click any question → answer appears instantly<br>📌 "Go to Questions" returns to list
+            </div>
+        </div>
+
+        <!-- RIGHT: answer area -->
+        <div class="answer-panel" id="answerPanel">
+            <div class="answer-header">
+                <div class="current-q-title" id="currentQTitle">📋 Select a question</div>
+                <button class="btn-back" id="goToQuestionsBtn">⟳ Go to Questions</button>
+            </div>
+            <div class="answer-content" id="answerContent">
+                <div class="placeholder-message">
+                    ⚡ Interview-ready — click any question from the left panel.<br>
+                    Prof. Witte asks → tap the question → answer appears.<br>
+                    <span style="font-size:0.85rem;">⬅️ Then use "Go to Questions" to jump back, zero wasted seconds.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        🔬 Based on Nano Letters 2025 & ASOPS methodology | Full Q&A: 20 core questions + equations + key phrases
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // COMPLETE DATABASE OF 20 QUESTIONS (exact answers from provided material)
+    // each object: id, category, title (full question text), answerHtml (full answer + key phrase)
+    // --------------------------------------------------------------
+    const questionsData = [
+        { id: "q1", category: "CATEGORY 1: YOUR BACKGROUND & FIT", 
+          title: "Q1. Tell me about yourself and why you are applying for this position.",
+          answerHtml: `<p><strong>Your answer:</strong></p>
+          <p>"I started in applied mathematics — my BSc thesis involved nonlinear PDEs and stochastic wave equations, and I published in Q1 journals on soliton dynamics and stochastic models. That gave me a strong analytical foundation for wave propagation physics.</p>
+          <p>The Erasmus Mundus programme took me into acoustic and vibration engineering — phased-array ultrasound, acoustic imaging, inverse problems, Fourier methods. But the real turning point was my thesis internship at Hahn-Schickard, where I built a mid-IR photoacoustic CO₂ sensor from scratch. I worked with a DFB laser at 4260 nm, implemented WMS-2f/1f lock-in detection on the Zurich MFLI, designed acoustic resonators in COMSOL, and did the full signal processing pipeline in MATLAB.</p>
+          <p>When I found your Nano Letters 2025 paper on buried grating characterisation using picosecond ultrasonics, I read it carefully, worked through the theoretical model in the supporting information, and built both a COMSOL geometry and a MATLAB FDTD script to reproduce the strain field evolution. That process made me realise that this position sits exactly at the intersection of everything I have been building toward: photoacoustic signal generation, lock-in detection, FDTD simulation, and inverse problems. That is why I am here specifically."</p>
+          <div class="key-phrase">🔑 Key phrase: <em>"My Hahn-Schickard work gave me the full photoacoustic signal chain — laser, acoustic resonator, lock-in. I want to scale that from MHz to GHz."</em></div>`
+        },
+        { id: "q2", category: "CATEGORY 1: YOUR BACKGROUND & FIT",
+          title: "Q2. Your background is acoustics and mathematics — not optics. How will you handle femtosecond laser systems?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"You are right that I have not operated a Ti:Sapphire oscillator or a femtosecond amplifier. I want to be honest about that. But I am not starting from zero on lasers. At Hahn-Schickard I characterised a mid-IR DFB laser — I measured modulation depth, tuning coefficient, linewidth, and frequency response. I aligned beam paths, coupled into fibres, and optimised the photoacoustic signal chain for maximum SNR. The core experimental discipline transfers directly.</p><p>The specific gap is femtosecond pulse dynamics: dispersion, chirp, pulse compression, autocorrelation measurement. I am aware of this and I have already started reading on it — the Diels and Rudolph textbook and your group's own RSI 2023 paper on ASOPS. I learn experimental systems quickly: I had never operated a lock-in amplifier before and within three months I was extracting signals at the shot-noise limit. So my honest assessment: the core experimental discipline is there. The femtosecond-specific techniques I will learn fast."</p><div class="key-phrase">🔑 Key phrase: <em>"I have worked with lasers, lock-ins, and photoacoustic systems every day for 18 months. The gap is femtosecond pulse handling specifically — not optics in general."</em></div>`
+        },
+        { id: "q3", category: "CATEGORY 1: YOUR BACKGROUND & FIT",
+          title: "Q3. You have a mathematics background. Do you have enough physics intuition for experimental work?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"My work at Hahn-Schickard was specifically about connecting physical intuition to mathematical models. For example: when I designed the cylindrical photoacoustic resonator, I started from the Helmholtz equation with Neumann boundary conditions on the walls and a pressure release condition at the opening: ∇²p + k²p = 0, with ∂p/∂n = 0 on rigid walls. The eigenfrequencies from this are the Bessel function zeros: f_{mn} = c·χ_{mn}/(2πR). I predicted the resonance frequency, then measured it with a microphone and found it within 3% of the prediction. When the measured Q-factor was lower than predicted, I identified the loss mechanism — viscous boundary layer loss at the walls, proportional to √f — and corrected the model. That loop — physical model → mathematical prediction → experimental measurement → model correction — is exactly what I find satisfying."</p><div class="key-phrase">🔑 Key phrase: <em>"I predicted resonance frequencies from Bessel function zeros and measured them to within 3%. That gap between prediction and experiment is where I like to work."</em></div>`
+        },
+        { id: "q4", category: "CATEGORY 1: YOUR BACKGROUND & FIT",
+          title: "Q4. Why TU Delft specifically? Why not other groups working on photoacoustics?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Three specific reasons. First, the Nano Letters 2025 paper. The combination of sub-optical-wavelength acoustic sensing, the inverse problem of retrieving structural parameters from ΔR/R₀ waveforms, and the application to semiconductor metrology — I have not found another group doing all three together. Second, the pump-probe detection work — the ASOPS paper by Velsink et al. The modulated asynchronous optical sampling technique with balanced detection is exactly the kind of phase-sensitive, low-noise signal acquisition I worked with on the Zurich MFLI. Third, the ARCNL-ASML connection. I want my research to have industrial impact. Working at the interface between academic physics and semiconductor industry is the best possible training."</p><div class="key-phrase">🔑 Key phrase: <em>"I read the ASOPS paper and the Nano Letters paper before applying. I built the geometry from the Nano Letters paper in COMSOL. That is not something I do for groups I am not serious about."</em></div>`
+        },
+        { id: "q5", category: "CATEGORY 2: PHYSICS OF THE PAPER",
+          title: "Q5. Can you explain the physical mechanism of picosecond ultrasonics from first principles?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"When a femtosecond pump pulse (100–200 fs, 780 nm) is absorbed by a metal surface, the energy couples first into the electron gas. The optical absorption depth δ ≈ 15 nm in zirconium, so energy deposits in a thin skin layer. Hot electrons thermalise (~100 fs) and couple to the phonon lattice via electron-phonon coupling (1–10 ps). Rapid lattice heating causes thermoelastic expansion. The strain pulse launched has spatial width ~δ. In frequency domain central frequency f_c ≈ v_s/(2δ) ≈ 4600/(30e-9) ≈ 150 GHz and acoustic wavelength λ_ac = v_s/f_c ≈ 150 nm. This is far below optical wavelength. The probe pulse measures ΔR/R₀ via photoelastic effect: strain modifies dielectric function."</p><div class="key-phrase">🔑 Key phrase: <em>"The absorption depth of 15 nm sets the acoustic wavelength at 150 nm — far below the optical diffraction limit. That is the physical origin of sub-wavelength sensitivity."</em></div>`
+        },
+        { id: "q6", category: "CATEGORY 2: PHYSICS OF THE PAPER",
+          title: "Q6. Explain the five peaks in the ΔR/R₀ signal and what each one encodes.",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Peak 1: first roundtrip from grating lines → encodes h_line. Peak 2: first roundtrip from grating valleys → encodes h_valley. Peak 3: second roundtrip from lines (redundant thickness but shows duty cycle). Peak 5: second roundtrip from valleys. Peak 4: diffraction echo — during first roundtrip, strain pulse diffracts laterally at line edges, couples into valley space; its timing t₄ depends on lateral path around the edge, sensitive to edge shape (rounded vs rectangular)."</p><div class="key-phrase">🔑 Key phrase: <em>"Peak 4 is the diffraction echo — it exists because acoustic energy diffracts laterally at the grating line edges. Its timing is a unique fingerprint of the line edge geometry."</em></div>`
+        },
+        { id: "q7", category: "CATEGORY 2: PHYSICS OF THE PAPER",
+          title: "Q7. Why are periodic boundary conditions valid in your simulation?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Pump spot diameter ~4 μm covers about 7-10 grating periods (pitch 400-600 nm). The acoustic excitation is spatially uniform across many periods. Probe spot ~2 μm averages over several periods. Therefore the response of a single grating period with Floquet-Bloch boundary conditions (k=0 in-plane momentum) replicates the multi-period structure. Mathematically, u_z(x=0)=u_z(x=Λ), σ_zz top free, bottom PML. This reduces 3D to 2D unit cell simulation."</p><div class="key-phrase">🔑 Key phrase: <em>"Pump spot 4 μm covers ~7 grating periods at 600 nm pitch — excitation is homogeneous. So k=0 Floquet boundary conditions are exact for this geometry."</em></div>`
+        },
+        { id: "q8", category: "CATEGORY 2: PHYSICS OF THE PAPER",
+          title: "Q8. Why is peak 4 specifically sensitive to line shape and not to other grating parameters?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Peaks 1,2,3,5 arise from specular reflections from flat surfaces (depth and duty cycle). Peak 4 arises from lateral diffraction at vertical edges. The path length of lateral excursion depends purely on edge geometry (rounded corner, sidewall angle). Changing pitch or duty cycle does not change edge diffraction path. Therefore peak 4 carries independent information about line edge profile that cannot be obtained from other peaks."</p><div class="key-phrase">🔑 Key phrase: <em>"Peak 4 arises from lateral diffraction at the line edge — not specular reflection. Its timing depends on the lateral path around the edge, which is set by the edge geometry alone."</em></div>`
+        },
+        { id: "q9", category: "CATEGORY 2: PHYSICS OF THE PAPER",
+          title: "Q9. What determines the frequency content of the acoustic wavepacket?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"The frequency content is primarily determined by the optical absorption depth δ: the strain pulse shape ε_zz ∝ ∂ΔT/∂z with ΔT(z) ∝ e^{-z/δ}. In frequency domain: Lorentzian with half-width Δf ≈ v_s/(2πδ). For Zr, δ≈15 nm, v_s≈4600 m/s → Δf ≈ 49 GHz. Secondary effects: electron diffusion, pulse duration (if τ_p > δ/v_s)."</p><div class="key-phrase">🔑 Key phrase: <em>"The acoustic wavelength is set by the optical absorption depth: λ_ac ≈ 2δ. In Zr, δ≈15 nm gives λ_ac≈150 nm. Material choice controls the acoustic frequency."</em></div>`
+        },
+        { id: "q10", category: "CATEGORY 3: EXPERIMENTAL SETUP",
+          title: "Q10. Explain how the pump-probe detection works and what determines its sensitivity.",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Two synchronised lasers with repetition rate offset Δf_rep (~1 kHz) → time delay τ increases by Δf_rep/f_rep² per pulse pair, mapping picosecond delays to millisecond real time. Balanced photodetection cancels common-mode intensity noise. Lock-in amplification at pump modulation frequency (1-10 MHz) yields SNR ∝ ΔR/R₀ × √P_probe / √(2eB). Shot-noise-limited detection needs balanced subtraction below shot noise."</p><div class="key-phrase">🔑 Key phrase: <em>"ASOPS maps the picosecond time axis onto a millisecond real-time axis. Balanced detection cancels laser noise. Lock-in at the modulation frequency picks out the pump-induced signal."</em></div>`
+        },
+        { id: "q11", category: "CATEGORY 3: EXPERIMENTAL SETUP",
+          title: "Q11. What is the role of the modulated ASOPS technique compared to standard pump-probe?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Standard ASOPS measures full ΔR/R₀(τ) but includes slow thermal background. Modulated ASOPS adds amplitude modulation at f_mod; lock-in detects only component at f_mod, rejecting thermal DC background. This allows detection of ΔR/R₀ at 10⁻⁷ level without thermal drift, crucial for small diffraction echoes like peak 4."</p><div class="key-phrase">🔑 Key phrase: <em>"Modulation lifts the acoustic signal above the thermal background in frequency space. The lock-in rejects the thermal DC component and detects only the modulated acoustic signal."</em></div>`
+        },
+        { id: "q12", category: "CATEGORY 4: SIMULATION & MODELLING",
+          title: "Q12. Walk me through the FDTD simulation approach used in the paper.",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"2D FDTD solves elastodynamic equation: ρ ∂²u/∂t² = ∇·σ + f(r,t). Thermoelastic body force f_z = -β ∂T/∂z. Discretisation central differences, leapfrog, Courant stability v_s·Δt/Δx ≤ 1/√2. Boundary: top free σ_zz=0, bottom PML, lateral periodic. Pump source Q(z,t)=I₀ e^{-z/δ} e^{-t²/2τ_p²}. Output: ε_zz strain field. My MATLAB implementation used Δx=1 nm, Δt=0.1 ps."</p><div class="key-phrase">🔑 Key phrase: <em>"The FDTD solves the elastodynamic equation with a thermoelastic body force source. Stability requires the Courant condition. Periodic lateral BCs reflect homogeneous excitation."</em></div>`
+        },
+        { id: "q13", category: "CATEGORY 4: SIMULATION & MODELLING",
+          title: "Q13. What are the limitations of the current FDTD model and how would you extend it?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Four limitations: 2D geometry (real IC markers 3D), instantaneous heating (should use two-temperature model C_e∂T_e/∂t = ∇·(κ_e∇T_e)-G(T_e-T_l)+S), isotropic elastic (anisotropic crystals require full tensor), simplified optical detection. Extensions: 3D GPU FDTD + TTM + photoelastic transfer matrix. My PhD plan includes TTM source and 3D periodic FDTD on GPU."</p><div class="key-phrase">🔑 Key phrase: <em>"The main limitations are 2D geometry, instantaneous heating (should use two-temperature model), and isotropic material assumption. The 3D extension is the most important for real IC structures."</em></div>`
+        },
+        { id: "q14", category: "CATEGORY 5: YOUR RESEARCH IDEAS",
+          title: "Q14. You mentioned spatially resolved scanning as a research direction. How exactly would you implement it?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Add piezo nanopositioning stage to scan probe spot relative to pump. For N positions we get S_i(τ)=∫ PSF(r-r_{p,i}) η(r,τ) dr. Discretised: S = A η, inverted by Tikhonov: η = (AᵀA+λI)⁻¹AᵀS. Practical challenge: vibration stability <10 nm. I would demonstrate on Zr gratings, reconstruct sub-spot acoustic field."</p><div class="key-phrase">🔑 Key phrase: <em>"Scanning probe position over N positions gives N Fredholm equations for the same unknown η. Tikhonov inversion with the probe PSF as the kernel reconstructs sub-spot-size acoustic field."</em></div>`
+        },
+        { id: "q15", category: "CATEGORY 5: YOUR RESEARCH IDEAS",
+          title: "Q15. How would you use machine learning for the inverse problem? What are the risks?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Train 1D CNN with residual blocks to map ΔR/R₀(τ) → grating parameters. Dataset from FDTD forward simulations. Risks: distribution shift (mitigation: uncertainty quantification via MC dropout), physics violation (physics-informed loss: ||F(θ_pred)-ΔR/R₀_input||²), noise sensitivity (train with realistic SNR). ML gives fast first-pass estimate to initialise iterative FDTD fitting."</p><div class="key-phrase">🔑 Key phrase: <em>"ML inversion is a fast first-pass estimate. The risk of silent distribution shift is real — physics-regularised loss and uncertainty quantification are the mitigations. It is not a replacement for FDTD fitting."</em></div>`
+        },
+        { id: "q16", category: "CATEGORY 6: BROADER CONTEXT",
+          title: "Q16. How does picosecond ultrasonics compare to other metrology techniques for buried nanostructures?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"OCD: fast but diffraction-limited, fails on opaque overlayers. X-ray (CD-SAXS): excellent but requires synchrotron, not inline. CD-SEM/TEM: surface/destructive. AFM subsurface: slow, contact. Picosecond ultrasonics: non-destructive, penetrates arbitrary opaque layers, λ_ac ~150 nm, table-top laser, compatible with fab. Limitation: model-based inversion rather than direct imaging."</p><div class="key-phrase">🔑 Key phrase: <em>"Picosecond ultrasonics is unique: non-destructive, penetrates opaque layers, ~150 nm acoustic sensitivity, table-top compatible. The limitation is model-based inversion rather than direct imaging."</em></div>`
+        },
+        { id: "q17", category: "CATEGORY 6: BROADER CONTEXT",
+          title: "Q17. What other materials beyond zirconium would be interesting targets?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Tungsten: δ~8nm, v_s~5200 m/s → λ_ac~80 nm, used as barrier metal in CMOS. Aluminium: δ~8nm, v_s~6400 m/s → λ_ac~100 nm, well-characterised. Hafnium oxide (HfO₂) for gate dielectric metrology. Mo/Si multilayers for EUV lithography mirrors — direct relevance to ASML."</p><div class="key-phrase">🔑 Key phrase: <em>"Material choice controls acoustic wavelength through δ and v_s. Tungsten and aluminium give λ_ac<100nm. Mo/Si multilayers for EUV optics are the most exciting high-impact target."</em></div>`
+        },
+        { id: "q18", category: "CATEGORY 7: PERSONAL & MOTIVATIONAL",
+          title: "Q18. Where do you see yourself after the PhD?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"My long-term goal is to found a company in photonic sensing, bringing lab-scale ultrafast measurement to industrial settings. The PhD at ARCNL-ASML partnership is ideal: I will see how fundamental research translates into fab-compatible metrology. After PhD, a postdoc at IMEC/ASML to develop applications, then spin-off. I will commit fully to the PhD research."</p><div class="key-phrase">🔑 Key phrase: <em>"I want to found a company in photonic sensing. The PhD here is ideal preparation because I will see how fundamental physics becomes industrial metrology technology — that translation process is what I want to learn."</em></div>`
+        },
+        { id: "q19", category: "CATEGORY 7: PERSONAL & MOTIVATIONAL",
+          title: "Q19. What was the hardest technical problem you solved at Hahn-Schickard?",
+          answerHtml: `<p><strong>Your answer:</strong></p><p>"Diagnosing a 3× discrepancy between predicted Q-factor (Q≈180 at 4.2 kHz) and measured Q≈60. I enumerated loss mechanisms: viscous boundary layer (Q_visc≈150), thermal conduction (Q_therm≈200), radiation (Q_rad≈400). Combined 1/Q_total = 1/150+1/200+1/400 ≈ 1/75 ⇒ Q≈75 close to measured 60. Residual due to surface roughness. Systematic diagnostic loop."</p><div class="key-phrase">🔑 Key phrase: <em>"I found a 3× Q-factor discrepancy, identified viscous + thermal + radiation loss mechanisms separately, computed each analytically, and reduced the gap from 3× to within 25%. The remaining discrepancy had a physical cause I could identify."</em></div>`
+        },
+        { id: "q20", category: "CATEGORY 7: PERSONAL & MOTIVATIONAL",
+          title: "Q20. Do you have any questions for me? (Prof. Stefan Witte)",
+          answerHtml: `<p><strong>Suggested smart questions:</strong></p><ul><li>"Where does the experimental setup currently stand — is the femtosecond laser system built and characterised, or will that be part of the first year?"</li><li>"What is the roadmap toward measuring markers embedded in real multilayer IC stacks?"</li><li>"Peak 4 inversion requires known material parameters — how do you handle cases where they are not well known?"</li><li>"How directly do PhD students interact with ASML in Veldhoven?"</li><li>"What is the biggest unsolved physics question in the project right now?"</li></ul><div class="key-phrase">🔑 Demonstrates genuine curiosity about integration, industrial translation and physics frontiers.</div>`
+        }
+    ];
+
+    // Render question list grouped by category
+    function renderQuestions() {
+        const container = document.getElementById('questionsListContainer');
+        container.innerHTML = '';
+        let currentCat = '';
+        questionsData.forEach(q => {
+            if (q.category !== currentCat) {
+                currentCat = q.category;
+                const catDiv = document.createElement('div');
+                catDiv.className = 'category-title';
+                catDiv.innerText = currentCat;
+                container.appendChild(catDiv);
+            }
+            const btn = document.createElement('button');
+            btn.className = 'question-item';
+            btn.setAttribute('data-id', q.id);
+            btn.innerHTML = `<span class="q-num">${q.title.split('.')[0]}</span> ${q.title.substring(q.title.indexOf('.')+1)}`;
+            btn.addEventListener('click', () => {
+                displayAnswer(q);
+                highlightActive(q.id);
+                // optional small scroll on answer panel
+                document.getElementById('answerPanel').scrollTop = 0;
+            });
+            container.appendChild(btn);
+        });
+    }
+
+    function highlightActive(activeId) {
+        document.querySelectorAll('.question-item').forEach(btn => {
+            const qId = btn.getAttribute('data-id');
+            if (qId === activeId) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    function displayAnswer(q) {
+        const titleSpan = document.getElementById('currentQTitle');
+        titleSpan.innerHTML = `📌 ${q.title}`;
+        const answerDiv = document.getElementById('answerContent');
+        answerDiv.innerHTML = q.answerHtml;
+        // store currently displayed q for reference
+        answerDiv.setAttribute('data-current-id', q.id);
+    }
+
+    // Go to questions: scrolls left panel into view and optionally removes active? but keep last answer visible? just navigate.
+    function setupGoToQuestions() {
+        const btn = document.getElementById('goToQuestionsBtn');
+        btn.addEventListener('click', () => {
+            const questionsPanel = document.getElementById('questionsPanel');
+            questionsPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Optional: also highlight any active question? fine.
+        });
+    }
+
+    // Option for first load: default show maybe Q5? to not be empty but keep ready.
+    function setDefaultPlaceholder() {
+        // if we want a quick start: show Q5 demo? But better keep placeholder but first-click works.
+        // optionally show Q5 (key physics) as starting point.
+        const q5 = questionsData.find(q => q.id === 'q5');
+        if(q5) displayAnswer(q5);
+        highlightActive('q5');
+    }
+
+    renderQuestions();
+    setupGoToQuestions();
+    setDefaultPlaceholder();
+</script>
+</body>
+</html>
